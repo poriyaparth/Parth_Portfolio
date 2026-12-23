@@ -35,7 +35,7 @@ export const education = [
     program: 'Maharashtra State Board',
     institution: 'N & J Dinani Junior College, Nashik',
     result: '70%',
-    period: '2021 – 2023',
+    period: '2022 – 2023',
   },
   {
     qualification: 'Class 10 · SSC',
