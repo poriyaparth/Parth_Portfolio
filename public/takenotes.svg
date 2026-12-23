@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610" font-family="Arial, sans-serif" fill="#181818">
+  <title>TakeNotes — personal notes workspace concept</title>
+  <defs>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.1" fill="#bcbcbc"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-50%" width="170%" height="210%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="900" height="610" fill="#e6e6e6"/>
+  <rect width="900" height="610" fill="url(#dots)"/>
+  <rect x="70" y="66" width="760" height="470" rx="10" filter="url(#shadow)" fill="#fff"/>
+  <path d="M70 146h270v390H80q-10 0-10-10Z" fill="#fafafa"/>
+  <path d="M70 146h760M340 146v390" stroke="#e1e1e1"/>
+  <g transform="translate(99 90)">
+    <rect width="32" height="32" rx="7"/>
+    <path d="M9 10h14M9 16h14M9 22h8" fill="none" stroke="#fff" stroke-width="2"/>
+    <text x="43" y="24" font-size="23" font-weight="700" letter-spacing="-1">TakeNotes</text>
+  </g>
+  <rect x="640" y="87" width="111" height="38" rx="6"/>
+  <text x="654" y="111" font-size="15" fill="white">＋ New note</text>
+  <circle cx="786" cy="106" r="18" fill="#eee"/>
+  <text x="776" y="111" font-size="14">PP</text>
+  <rect x="92" y="170" width="226" height="39" rx="6" fill="white" stroke="#ddd"/>
+  <circle cx="112" cy="188" r="6" fill="none" stroke="#666" stroke-width="1.5"/>
+  <path d="M116 192l5 5" fill="none" stroke="#666" stroke-width="1.5"/>
+  <text x="131" y="195" fill="#666" font-size="15">Search notes</text>
+  <rect x="92" y="232" width="226" height="80" rx="6"/>
+  <g font-size="17" font-weight="600">
+    <text x="109" y="265" fill="#fff">REST API design</text>
+    <text x="109" y="360">Database indexes</text>
+    <text x="109" y="451">Project ideas</text>
+  </g>
+  <g font-size="14" fill="#686868">
+    <text x="109" y="289" fill="#cecece">Choosing resource names…</text>
+    <text x="109" y="384">How to speed up queries…</text>
+    <text x="109" y="475">A place to collect ideas…</text>
+  </g>
+  <path d="M108 407h194" stroke="#ddd"/>
+  <g transform="translate(380 198)">
+    <text font-size="12" font-family="monospace" letter-spacing="1.5" fill="#666">MY NOTES</text>
+    <path d="M384 -10l10 10M384 0l-1 5 5-1 15-15-4-4Z" fill="none" stroke="#333" stroke-width="1.6"/>
+    <text y="60" font-size="35" font-weight="700" letter-spacing="-1.5">REST API design</text>
+    <text y="108" font-size="19" font-weight="600">Choosing resource names</text>
+    <g fill="#494949" font-size="17">
+      <text y="142">Use nouns for resources and HTTP methods</text>
+      <text y="168">for actions. Keep collection names plural.</text>
+    </g>
+    <rect y="195" width="409" height="90" fill="#f5f5f5" rx="6"/>
+    <g font-family="monospace" font-size="16">
+      <text x="20" y="231">GET</text><text x="90" y="231">/notes</text>
+      <text x="20" y="260">POST</text><text x="90" y="260">/notes</text>
+    </g>
+  </g>
+  <text x="25" y="586" font-family="monospace" font-size="12" fill="#444">INTERFACE CONCEPT</text>
+</svg>
