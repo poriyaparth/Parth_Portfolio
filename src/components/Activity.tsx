@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { BookMarked } from 'lucide-react'
 import { External, Title } from './Sections'
-import { github, leetcode, profile, projects } from '../data'
+import { leetcode, profile, projects } from '../data'
 
 import { LeetCodeCalendar, type Practice } from './LeetCodeCalendar'
 
