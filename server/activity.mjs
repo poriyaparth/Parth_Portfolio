@@ -113,5 +113,11 @@ export async function activity(_req, res) {
   const [practice, events] = await cached
   if (!practice || !events) expires = Math.min(expires, Date.now() + 60_000)
   res.setHeader('Content-Type', 'application/json')
+  res.setHeader(
+    'Cache-Control',
+    practice && events
+      ? 'public, max-age=0, s-maxage=900, stale-while-revalidate=300'
+      : 'no-store',
+  )
   res.end(JSON.stringify({ practice, events }))
 }

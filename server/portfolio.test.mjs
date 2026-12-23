@@ -86,6 +86,33 @@ test('No success is returned when Resend is unconfigured or rejects delivery', a
   assert.ok((await r2.json()).error)
 })
 
+test('The contact handler accepts a pre-parsed request body for serverless hosts', async (t) => {
+  let called = false
+  const app = contact({
+    apiKey: 're_test_key',
+    to: 'owner@example.com',
+    fetchImpl: async () => {
+      called = true
+      return new Response(JSON.stringify({ id: 'email-2' }), { status: 200 })
+    },
+  })
+  const server = (req, res) => {
+    req.body = { ...message }
+    return app(req, res)
+  }
+  const httpServer = (await import('node:http')).createServer(server).listen(0, '127.0.0.1')
+  await once(httpServer, 'listening')
+  t.after(() => httpServer.close())
+  const res = await fetch('http://127.0.0.1:' + httpServer.address().port, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(message),
+  })
+  assert.equal(res.status, 201)
+  assert.deepEqual(await res.json(), { saved: true })
+  assert.equal(called, true)
+})
+
 test('LeetCode counts solved problems separately from daily attempts', () => {
   const end = Date.UTC(2026, 2, 2)
   const query = (name, data) => ({

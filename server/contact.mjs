@@ -15,7 +15,12 @@ export function contact({
   const app = express()
   app.disable('x-powered-by')
   const clients = new Map()
-  app.post('/', express.json({ limit: '32kb' }), async (req, res) => {
+  const parseJson = express.json({ limit: '32kb' })
+  app.post(
+    '/',
+    (req, res, next) =>
+      req.body !== undefined ? next() : parseJson(req, res, next),
+    async (req, res) => {
     const entry = {}
     for (const [field, limit] of Object.entries(limits)) {
       const raw = req.body?.[field]
@@ -63,7 +68,8 @@ export function contact({
       return res.status(500).json({ error: sendError })
     }
     res.status(201).json({ saved: true })
-  })
+  },
+  )
   app.use((err, _req, res, _next) => {
     if (err.status === 400 || err.status === 413)
       return res
