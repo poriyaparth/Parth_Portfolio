@@ -103,36 +103,6 @@ export default function Activity() {
               full-stack applications for education and commerce.
             </p>
           </div>
-          <div>
-            <h3 className="micro">
-              Recent GitHub activity{data?.asOf && ' · ' + data.asOf}
-            </h3>
-            {data &&
-              (!data.events ? (
-                <External href={github}>Check activity on GitHub</External>
-              ) : data.events.length ? (
-                <ul>
-                  {data.events.map((event) => (
-                    <li key={event.id}>
-                      <time className="micro" dateTime={event.date}>
-                        {event.date}
-                      </time>
-                      {event.action}{' '}
-                      <a
-                        href={'https://github.com/' + event.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {event.repo.split('/')[1]}
-                      </a>
-                      {event.count > 1 && ' × ' + event.count}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>No recent public events on GitHub.</p>
-              ))}
-          </div>
         </div>
       </div>
     </section>
